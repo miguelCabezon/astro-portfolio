@@ -1,16 +1,35 @@
 ---
-
+import Layout from "../layouts/Layout.astro";
+import Badge from "../components/Badge.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Welcome to Astro">
+	<main>
+		<section class="w-full lg:w-[740px] mx-auto py-44">
+			<img 
+				class="rounded-full w-12 h-12 mb-4" 
+				src="https://media.licdn.com/dms/image/C4D03AQFPB64_4L-4kA/profile-displayphoto-shrink_200_200/0/1658303478479?e=2147483647&v=beta&t=barHlg_tX81WFlq344Ghm8FEr7ouEoNHRigNxG90svE" 
+				alt="Photo"
+    		/>
+			<h1 class="text-white text-5xl font-bold flex flex-row gap-x-4 pb-10">
+				Hey, soy Miguel Angel 
+				<a 
+					href="https://www.linkedin.com/in/miguel-cabezon/"
+					target="_blank"
+					rel="noopener"
+					class="flex justify-center items-center"
+				>
+					<Badge content="Ojeando ofertas"/>
+				</a>
+			</h1>
+			<h2 class="text-xl opacity-80">
+				+2 años de experiencia. Diseñador y desarrollador web y videojuegos.
+				De Cantabria 💢. Especializado en diseños únicos.
+			</h2>
+
+			<ul>
+
+			</ul>
+		</section>
+	</main>
+</Layout>
