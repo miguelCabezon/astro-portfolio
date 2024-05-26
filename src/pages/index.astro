@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Badge from "../components/Badge.astro";
+import LinkedIn from "../icons/LinkedIn.astro";
 ---
 
 <Layout title="Welcome to Astro">
@@ -23,12 +24,19 @@ import Badge from "../components/Badge.astro";
 				</a>
 			</h1>
 			<h2 class="text-xl opacity-80">
-				+2 años de experiencia. Diseñador y desarrollador web y videojuegos.
-				De Cantabria 💢. Especializado en diseños únicos.
+				<span>+2 años de experiencia.</span>
+				<span class="text-yellow-200/90"> Diseñador y desarrollador web y videojuegos.</span>
+				<span class="text-red-200/90">De Cantabria 💢.</span> 
+				<span class="opacity-75"> Especializado en crear diseños únicos.</span>
 			</h2>
 
 			<ul>
-
+				<li>
+					<a href="https://www.linkedin.com/in/miguel-cabezon/" target="_blank" rel="noopener">
+						<LinkedIn class="w-6 h-6" fillColor="#fff"/>
+						LinkedIn
+					</a>
+				</li>
 			</ul>
 		</section>
 	</main>
