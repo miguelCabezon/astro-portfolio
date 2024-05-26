@@ -1,14 +1,21 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Badge from "../components/Badge.astro";
-import LinkedIn from "../icons/LinkedIn.astro";
+import LinkedIn from "../components/icons/LinkedInIcon.astro";
+import SocialPill from "../components/SocialPill.astro";
+import Github from "../components/icons/GithubIcon.astro";
+import ItchIoIcon from "../components/icons/ItchIoIcon.astro";
+import MailIcon from "../components/icons/MailIcon.astro";
 ---
 
-<Layout title="Welcome to Astro">
+<Layout 
+	title="Portfolio de Miguel Cabezón - Diseñador, Desarrollador, Programador y Redactor Web"
+	description="Echa un vistazo a Miguel Cabezón y todo lo que puede hacer por ti."
+>
 	<main>
 		<section class="w-full lg:w-[740px] mx-auto py-44">
 			<img 
-				class="rounded-full w-12 h-12 mb-4" 
+				class="rounded-full size-12 mb-4" 
 				src="https://media.licdn.com/dms/image/C4D03AQFPB64_4L-4kA/profile-displayphoto-shrink_200_200/0/1658303478479?e=2147483647&v=beta&t=barHlg_tX81WFlq344Ghm8FEr7ouEoNHRigNxG90svE" 
 				alt="Photo"
     		/>
@@ -30,14 +37,28 @@ import LinkedIn from "../icons/LinkedIn.astro";
 				<span class="opacity-75"> Especializado en crear diseños únicos.</span>
 			</h2>
 
-			<ul>
-				<li>
-					<a href="https://www.linkedin.com/in/miguel-cabezon/" target="_blank" rel="noopener">
-						<LinkedIn class="w-6 h-6" fillColor="#fff"/>
-						LinkedIn
-					</a>
-				</li>
-			</ul>
+			<nav class="flex gap-x-2">
+				<SocialPill link="https://www.linkedin.com/in/miguel-cabezon/">
+					<LinkedIn class="size-6"/>
+					LinkedIn
+				</SocialPill>
+				<SocialPill link="https://github.com/miguelCabezon">
+					<Github class="size-6"/>
+					Github
+				</SocialPill>
+				<!-- <SocialPill link="https://miguelcabezon.itch.io">
+					<ItchIoIcon class="size-6" />
+					Itch.io
+				</SocialPill>
+				<SocialPill link="https://akihabarablues.com/author/miguelcabezon/">
+					<img src="https://cdn.akihabarablues.com/wp-content/uploads/2013/04/newgodzi123-copia.jpg" />
+					Akihabara Blues
+				</SocialPill> -->
+				<SocialPill link="#">
+					<MailIcon class="size-6" />
+					vexdevlinpx@gmail.com
+				</SocialPill>
+			</nav>
 		</section>
 	</main>
 </Layout>
