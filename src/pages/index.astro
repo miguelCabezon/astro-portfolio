@@ -6,6 +6,9 @@ import SocialPill from "../components/SocialPill.astro";
 import Github from "../components/icons/GithubIcon.astro";
 import ItchIoIcon from "../components/icons/ItchIoIcon.astro";
 import MailIcon from "../components/icons/MailIcon.astro";
+import Experience from "../components/Experience.astro";
+import SectionContainer from "../components/SectionContainer.astro";
+import BriefcaseIcon from "../components/icons/BriefcaseIcon.astro";
 ---
 
 <Layout 
@@ -13,7 +16,7 @@ import MailIcon from "../components/icons/MailIcon.astro";
 	description="Echa un vistazo a Miguel Cabezón y todo lo que puede hacer por ti."
 >
 	<main>
-		<section class="w-full lg:w-[740px] mx-auto py-44">
+		<SectionContainer id="top" class="py-44 pb-24">
 			<img 
 				class="rounded-full size-12 mb-4" 
 				src="https://media.licdn.com/dms/image/C4D03AQFPB64_4L-4kA/profile-displayphoto-shrink_200_200/0/1658303478479?e=2147483647&v=beta&t=barHlg_tX81WFlq344Ghm8FEr7ouEoNHRigNxG90svE" 
@@ -27,13 +30,13 @@ import MailIcon from "../components/icons/MailIcon.astro";
 					rel="noopener"
 					class="flex justify-center items-center"
 				>
-					<Badge content="Ojeando ofertas"/>
+					<Badge content="Ojeando"/>
 				</a>
 			</h1>
 			<h2 class="text-xl opacity-80">
 				<span>+2 años de experiencia.</span>
 				<span class="text-yellow-200/90"> Diseñador y desarrollador web y videojuegos.</span>
-				<span class="text-red-200/90">De Cantabria 💢.</span> 
+				<span class="text-red-200/90">De Cantabria💢, España .</span> 
 				<span class="opacity-75"> Especializado en crear diseños únicos.</span>
 			</h2>
 
@@ -46,19 +49,19 @@ import MailIcon from "../components/icons/MailIcon.astro";
 					<Github class="size-6"/>
 					Github
 				</SocialPill>
-				<!-- <SocialPill link="https://miguelcabezon.itch.io">
-					<ItchIoIcon class="size-6" />
-					Itch.io
-				</SocialPill>
-				<SocialPill link="https://akihabarablues.com/author/miguelcabezon/">
-					<img src="https://cdn.akihabarablues.com/wp-content/uploads/2013/04/newgodzi123-copia.jpg" />
-					Akihabara Blues
-				</SocialPill> -->
-				<SocialPill link="#">
+				<SocialPill link="mailto:vexdevlinpx@gmail.com">
 					<MailIcon class="size-6" />
 					vexdevlinpx@gmail.com
 				</SocialPill>
 			</nav>
-		</section>
+		</SectionContainer>
+
+		<SectionContainer id="experience">
+			<h2 class="text-2xl font-semibold mb-6 flex gap-x-3 items-center">
+				<BriefcaseIcon class="size-7"/>
+				Experiencia laboral
+			</h2>
+			<Experience />
+		</SectionContainer>
 	</main>
 </Layout>

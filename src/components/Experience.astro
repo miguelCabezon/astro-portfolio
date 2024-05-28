@@ -1,0 +1,50 @@
+---
+import ExperienceItem from "./ExperienceItem.astro";
+
+const EXPERIENCE = [
+    {
+        date: 'Sept. 2023 - Actualmente',
+        title: 'Diseñador y desarrollador UI/UX - CT Santander',
+        description: 
+            'Diseñador de interfaces, mockups y wireframes para los distintos productos con Figma. También desarrollador front-end principal con Astro y React.',
+        link: '#',
+    },
+    {
+        date: 'Feb. 2023 - Actualmente',
+        title: 'Redactor web - Akihabara Blues',
+        description: 
+            'Redactor de noticias y análisis de videojuegos y eventos. He entrevistado a varias personalidades del sector y acudido a eventos para su cobertura.',
+    },
+    {
+        date: 'Oct. 2022 - Oct. 2023',
+        title: 'Diseñador y desarrollador de prototipos - Studio Blanc',
+        description: 
+            'Diseñador y desarrollador de prototipos en Unreal 5. Trabajé conjuntamente con compañeros internacionales a través de remoto a lo largo de dos prototipos.',
+    },
+    {
+        date: 'Abr. 2023 - Sept. 2023',
+        title: 'Asistente Técnico - Seidor NTS',
+        description: 
+            'Desarrollador Salesforce implementando soluciones con trato a clientes.',
+    },
+    {
+        date: 'Sept. 2021 - Sept. 2023',
+        title: 'Redactor web y colaborador - Relinchu Comunicación',
+        description: 
+            'Encargado de la sección de videojuegos de la web de Relinchu Comunicación. También entrevisté a desarrolladores de la región de Cantabria.',
+    },
+    
+    
+];
+---
+
+<ol class="relative border-s border-gray-200 dark:border-gray-700 ml-3">
+    {
+        EXPERIENCE.map((experience) => (
+            <li class="mb-10 ms-4">
+                <ExperienceItem {...experience} />
+            </li>
+        ))
+    }
+</ol>
+
