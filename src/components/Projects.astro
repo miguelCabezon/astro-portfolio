@@ -1,0 +1,29 @@
+---
+
+const PROJECTS = [
+    {
+        title: 'Project 1',
+        description: 'Cupidatat tempor pariatur laboris sint nisi labore nisi magna proident minim. Cupidatat commodo tempor nostrud cillum eu eu dolor deserunt officia sit qui officia cillum dolore. Anim minim excepteur excepteur id eiusmod aute id nisi eiusmod consequat.',
+        link: '#',
+        github: '#',
+        image: 'https://api.lorem.space/image/?w=300&h=200&hash=ec7ygmgo',
+        tags: ['HTML', 'CSS', 'Javascript'],
+    },
+];
+---
+<div>asdasdasdas</div>
+{
+    PROJECTS.map(({ title, description, tags, image }) => {
+        <article>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            {/* <ul>
+                {tags.map((tag) => {
+                    <li>{tag}</li>
+                })}
+            </ul> */}
+            {/* <img src={image} alt={`Captura de pantalla del proyecto ${title}`} /> */}
+        </article>
+    }) 
+}
+<div>111111111</div>
