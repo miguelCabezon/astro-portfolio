@@ -1,28 +1,56 @@
 ---
+import AstroIcon from "./icons/AstroIcon.astro";
+import TailwindIcon from "./icons/TailwindIcon.astro";
+import TypescriptIcon from "./icons/TypescriptIcon.astro";
+
+const TAGS = {
+    ASTRO: {
+        name: "Astro",
+        class: "bg-stone-950 text-white",
+        icon: AstroIcon
+    },
+    TAILWIND: {
+        name: "Tailwind CSS",
+        class: "bg-stone-950 text-[#73bcf6]",
+        icon: TailwindIcon
+    },
+    TYPESCRIPT: {
+        name: "Typescript",
+        class: "bg-stone-950 text-sky-400",
+        icon: TypescriptIcon
+    }
+}
 
 const PROJECTS = [
     {
-        title: "Project 1",
-        description: 'Cupidatat tempor pariatur laboris sint nisi labore nisi magna proident minim. Cupidatat commodo tempor nostrud cillum eu eu dolor deserunt officia sit qui officia cillum dolore. Anim minim excepteur excepteur id eiusmod aute id nisi eiusmod consequat.',
-        link: '#',
-        github: '#',
-        image: 'https://picsum.photos/seed/picsum/300/200',
-        tags: ['HTML', 'CSS', 'Javascript'],
+        title: "Este portfolio",
+        description: 'Este porfolio ha sido desarrollado en Astro con Tailwind CSS y Typescript en mente.',
+        link: 'https://miguelcabezon.com',
+        github: 'https://github.com/miguelCabezon/astro-portfolio',
+        image: '/images/projects/projects_this.jpg',
+        tags: [TAGS.ASTRO, TAGS.TAILWIND, TAGS.TYPESCRIPT],
     },
 ];
 ---
-<div class="italic font-bold">--- Work In Progress Section ---</div>
 {
     PROJECTS.map(({ title, description, tags, image }) => (
         <article>
-            <h3>{title}</h3>
-            <p>{description}</p>
-            <ul>
+            <h3 class="text-2xl font-semibold text-yellow-200 mb-2">{title}</h3>
+            <p class="text-lg mb-4 text-pretty">{description}</p>
+            <ul class="flex gap-x-2 flex-row mb-4">
                 {tags.map((tag) => (
-                    <li>{tag}</li>
+                    <li>
+                        <span class={`${tag.class} flex gap-x-2 items-center rounded-full text-sm px-2 py-1`}>
+                            <tag.icon class="size-4" />
+                            {tag.name}
+                        </span>
+                    </li>
                 ))}
             </ul>
-            <img src={image} alt={`Captura de pantalla del proyecto ${title}`} />
+            <img
+                class="rounded shadow-2xl shadow-white/10" 
+                src={image} 
+                alt={`Captura de pantalla del proyecto ${title}`} />
         </article>
     ))
 }

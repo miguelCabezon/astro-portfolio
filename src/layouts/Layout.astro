@@ -47,6 +47,20 @@ const { title, description } = Astro.props
         flex-direction: column;
         min-height: 100vh;
 	}
+	&.lines2 {
+		&::before{		
+			transform-origin:100% 100%;
+		}
+		&::after{
+			transform-origin: 0 0;
+		}
+		
+		&:hover{
+			&::before,&::after{
+				transform:rotateZ(90deg);
+			}
+		}
+	}
 
 	@media (prefers-reduce-motion: reduce) {
 		html {
