@@ -2,55 +2,86 @@
 import AstroIcon from "./icons/AstroIcon.astro";
 import TailwindIcon from "./icons/TailwindIcon.astro";
 import TypescriptIcon from "./icons/TypescriptIcon.astro";
+import CSharpIcon from "./icons/CSharpIcon.astro";
+import UnityIcon from "./icons/UnityIcon.astro";
+import GameDesignIcon from "./icons/GameDesignIcon.astro";
 
 const TAGS = {
-    ASTRO: {
-        name: "Astro",
-        class: "bg-stone-950 text-white",
-        icon: AstroIcon
-    },
-    TAILWIND: {
-        name: "Tailwind CSS",
-        class: "bg-stone-950 text-[#73bcf6]",
-        icon: TailwindIcon
-    },
-    TYPESCRIPT: {
-        name: "Typescript",
-        class: "bg-stone-950 text-sky-400",
-        icon: TypescriptIcon
-    }
-}
+  ASTRO: {
+    name: "Astro",
+    class: "bg-stone-950 text-white",
+    icon: AstroIcon,
+  },
+  TAILWIND: {
+    name: "Tailwind CSS",
+    class: "bg-stone-950 text-[#73bcf6]",
+    icon: TailwindIcon,
+  },
+  TYPESCRIPT: {
+    name: "Typescript",
+    class: "bg-stone-950 text-sky-400",
+    icon: TypescriptIcon,
+  },
+  GAME_DESIGN: {
+    name: "Game Design",
+    class: "bg-stone-950 text-[#f7df1e]",
+    icon: GameDesignIcon,
+  },
+  CSHARP: {
+    name: "C Sharp",
+    class: "bg-stone-950 text-[#9b4993]",
+    icon: CSharpIcon,
+  },
+  UNITY: {
+    name: "Unity",
+    class: "bg-stone-950 text-white",
+    icon: UnityIcon,
+  },
+};
 
 const PROJECTS = [
-    {
-        title: "Este portfolio",
-        description: 'Este porfolio ha sido desarrollado en Astro con Tailwind CSS y Typescript en mente.',
-        link: 'https://miguelcabezon.com',
-        github: 'https://github.com/miguelCabezon/astro-portfolio',
-        image: '/images/projects/projects_this.jpg',
-        tags: [TAGS.ASTRO, TAGS.TAILWIND, TAGS.TYPESCRIPT],
-    },
+  {
+    title: "Este portfolio",
+    description:
+      "Este porfolio ha sido desarrollado en Astro con Tailwind CSS y Typescript en mente.",
+    link: "https://miguelcabezon.com",
+    github: "https://github.com/miguelCabezon/astro-portfolio",
+    image: "/images/projects/projects_this.jpg",
+    tags: [TAGS.ASTRO, TAGS.TAILWIND, TAGS.TYPESCRIPT],
+  },
+  {
+    title: "Brindados",
+    description:
+      "Brindados es un juego que mezcla Visual Novel con un juego propio de dados presentado para la Mermelada Jam 2. Desarrollado en Unity. Contribuí con el diseño y desarrollo del concepto general y el sistema de dados.",
+    link: "https://ramidreju.itch.io/brindados",
+    image: "/images/projects/projects_brindados.webp",
+    tags: [TAGS.GAME_DESIGN, TAGS.CSHARP, TAGS.UNITY],
+  },
 ];
 ---
+
 {
-    PROJECTS.map(({ title, description, tags, image }) => (
-        <article>
-            <h3 class="text-2xl font-semibold text-yellow-200 mb-2">{title}</h3>
-            <p class="text-lg mb-4 text-pretty">{description}</p>
-            <ul class="flex gap-x-2 flex-row mb-4">
-                {tags.map((tag) => (
-                    <li>
-                        <span class={`${tag.class} flex gap-x-2 items-center rounded-full text-sm px-2 py-1`}>
-                            <tag.icon class="size-4" />
-                            {tag.name}
-                        </span>
-                    </li>
-                ))}
-            </ul>
-            <img
-                class="rounded shadow-2xl shadow-white/10" 
-                src={image} 
-                alt={`Captura de pantalla del proyecto ${title}`} />
-        </article>
-    ))
+  PROJECTS.map(({ title, description, tags, image }) => (
+    <article>
+      <h3 class="text-2xl font-semibold text-yellow-200 mb-2">{title}</h3>
+      <p class="text-lg mb-4 text-pretty">{description}</p>
+      <ul class="flex gap-x-2 flex-row mb-4">
+        {tags.map((tag) => (
+          <li>
+            <span
+              class={`${tag.class} flex gap-x-2 items-center rounded-full text-sm px-2 py-1`}
+            >
+              {tag.icon && <tag.icon class="size-4" />}
+              {tag.name}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <img
+        class="rounded shadow-2xl shadow-white/10"
+        src={image}
+        alt={`Captura de pantalla del proyecto ${title}`}
+      />
+    </article>
+  ))
 }

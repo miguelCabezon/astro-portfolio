@@ -12,6 +12,8 @@ import BriefcaseIcon from "../components/icons/BriefcaseIcon.astro";
 import CodeIcon from "../components/icons/CodeIcon.astro";
 import Projects from "../components/Projects.astro";
 import Image from "astro/components/Image.astro";
+import PersonIcon from "../components/icons/PersonIcon.astro";
+import About from "../components/About.astro";
 ---
 
 <Layout 
@@ -75,6 +77,14 @@ import Image from "astro/components/Image.astro";
 				Proyectos
 			</h2>
 			<Projects />
+		</SectionContainer>
+
+		<SectionContainer id="about">
+			<h2 class="text-3xl font-semibold mb-6 flex gap-x-3 items-center">
+				<PersonIcon class="size-7"/>
+				Sobre mí
+			</h2>
+			<About />
 		</SectionContainer>
 	</main>
 </Layout>
