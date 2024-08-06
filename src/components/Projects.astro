@@ -5,6 +5,8 @@ import TypescriptIcon from "./icons/TypescriptIcon.astro";
 import CSharpIcon from "./icons/CSharpIcon.astro";
 import UnityIcon from "./icons/UnityIcon.astro";
 import GameDesignIcon from "./icons/GameDesignIcon.astro";
+import UnrealIcon from "./icons/UnrealIcon.astro";
+import WordpressIcon from "./icons/WordpressIcon.astro";
 
 const TAGS = {
   ASTRO: {
@@ -37,6 +39,16 @@ const TAGS = {
     class: "bg-stone-950 text-white",
     icon: UnityIcon,
   },
+  UNREAL: {
+    name: "Unreal Engine",
+    class: "bg-stone-950 text-[#1db9f7]",
+    icon: UnrealIcon,
+  },
+  WORDPRESS: {
+    name: "Wordpress",
+    class: "bg-stone-950 text-sky-200",
+    icon: WordpressIcon,
+  },
 };
 
 const PROJECTS = [
@@ -57,11 +69,19 @@ const PROJECTS = [
     image: "/images/projects/projects_brindados.webp",
     tags: [TAGS.GAME_DESIGN, TAGS.CSHARP, TAGS.UNITY],
   },
+  {
+    title: "Akihabara Blues",
+    description:
+      "Redactor Web y Graphic Designer en Akihabara Blues, una web de noticias de videojuegos. Desarrollado en Wordpress.",
+    link: "https://akihabarablues.com/author/miguelcabezon/",
+    image: "/images/projects/projects_akb.webp",
+    tags: [TAGS.WORDPRESS],
+  },
 ];
 ---
 
 {
-  PROJECTS.map(({ title, description, tags, image }) => (
+  PROJECTS.map(({ title, description, tags, image, link }) => (
     <article>
       <h3 class="text-2xl font-semibold text-yellow-200 mb-2">{title}</h3>
       <p class="text-lg mb-4 text-pretty">{description}</p>
@@ -77,11 +97,13 @@ const PROJECTS = [
           </li>
         ))}
       </ul>
-      <img
-        class="rounded shadow-2xl shadow-white/10 mb-14"
-        src={image}
-        alt={`Captura de pantalla del proyecto ${title}`}
-      />
+      <a href={link}>
+        <img
+          class="rounded shadow-2xl shadow-white/10 mb-14"
+          src={image}
+          alt={`Captura de pantalla del proyecto ${title}`}
+        />
+      </a>
     </article>
   ))
 }
